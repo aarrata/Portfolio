@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abby Arrata</title>
+<meta name="description" content="Photography by Abby Arrata.">
+<meta property="og:title" content="Abby Arrata — Photography">
+<meta property="og:description" content="Film photography by Abby Arrata. Chapel Hill / NYC.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://abbyarrata.com/">
+<meta property="og:image" content="https://abbyarrata.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400&family=La+Belle+Aurore&display=swap" rel="stylesheet">
+<style>
+  :root{ --ink:#28282a; --soft:#9a9a9a; --bg:#fff; --mono:'DM Mono',ui-monospace,monospace; --hand:'La Belle Aurore',cursive; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font:400 12px/1.45 var(--mono);letter-spacing:-.02em;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  a:hover{opacity:.45}
+  ::selection{background:var(--ink);color:#fff}
+
+  /* Fixed corner header */
+  header{position:fixed;inset:0 0 auto 0;z-index:10;display:grid;grid-template-columns:1fr auto 1fr;padding:12px 14px;pointer-events:none;mix-blend-mode:difference;color:#fff}
+  header *{pointer-events:auto}
+  .nav-mid{text-align:center}
+  .roles{justify-self:end;text-align:right}
+  .roles div:nth-child(2){margin-right:7ch}
+  .roles div:nth-child(3){margin-right:0}
+
+  /* Project slides */
+  .slide{min-height:100vh;display:grid;grid-template-columns:1fr auto 1fr;column-gap:28px;align-items:center;position:relative;padding:60px 14px}
+  .side{align-self:center}
+  .side.left{padding-left:2vw}
+  .side.right{text-align:right;padding-right:2vw}
+  .sig{font-family:var(--hand);font-size:32px;line-height:1.3;letter-spacing:0;margin-top:8px;display:block;transform:rotate(-4deg);transform-origin:left;white-space:nowrap}
+  .pair{display:flex;gap:10px}
+  .pair .img{width:min(22vw,300px);aspect-ratio:3/4;overflow:hidden}
+  .pair img,.pair .img>div{width:100%;height:100%;object-fit:cover;display:block}
+  .pair .img.real{aspect-ratio:auto;width:auto;height:auto}
+  .pair{position:relative}
+  .pop{position:absolute;left:var(--px,50%);top:var(--py,50%);height:130%!important;width:auto!important;max-width:none!important;max-height:none!important;object-fit:contain!important;z-index:3;opacity:0;pointer-events:none;
+       transform:translate(-50%,-50%) scale(.6);transform-origin:center;transition:opacity .5s ease,transform .8s cubic-bezier(.16,1,.3,1)}
+  .pop.wide{height:92%!important}
+  .slide.tall .pop{height:95%!important}
+  .slide.tall .pop.wide{height:58%!important}
+  .slide.big .pop{height:100%!important}
+  .slide.big .pop.wide{height:60%!important}
+  .pop.on{opacity:1;transform:translate(-50%,-50%) scale(1);z-index:4}
+  .pair .img.real img{width:auto;height:auto;max-height:clamp(240px,24vw,64vh);max-width:calc((100vw - 500px)/2)}
+  .slide.tall .pair .img.real img{max-height:clamp(340px,41vw,80vh)}
+  .slide.big .pair .img.real img{max-height:clamp(280px,33vw,76vh)}
+  .count{position:absolute;bottom:22px;left:50%;transform:translateX(-50%)}
+
+  /* Photography: loose index grid */
+  #photography{padding:22vh 14px 18vh}
+  .sec-label{display:flex;justify-content:space-between;margin-bottom:12vh}
+  .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:70px 10px;align-items:end;grid-auto-flow:dense}
+  .ph-item{cursor:zoom-in}
+  .ph-item .img{overflow:hidden}
+  .ph-item img,.ph-item .img>div{width:100%;height:auto;display:block}
+  .ph-item p{margin-top:6px;display:flex;justify-content:space-between;color:var(--soft)}
+  .ph-item:hover p{color:var(--ink)}
+  .ph-item.tall .img{width:min(100%,calc(44vh * 0.667))}
+  .ph-item.tall p{width:min(100%,calc(44vh * 0.667))}
+  /* stagger the grid so it feels hand-placed */
+  .ph-item:nth-child(6n+1){grid-column:1/3}
+  .ph-item:nth-child(6n+2){grid-column:4/6;margin-bottom:12vh}
+  .ph-item:nth-child(6n+3){grid-column:5/7}
+  .ph-item:nth-child(6n+4){grid-column:2/4;margin-bottom:6vh}
+  .ph-item:nth-child(6n+5){grid-column:3/5}
+  .ph-item:nth-child(6n+6){grid-column:5/7;margin-bottom:16vh}
+
+  /* Information */
+  #information{min-height:90vh;display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;padding:22vh 14px 14px;align-content:start}
+  #information .bio{grid-column:2/3;max-width:42ch}
+  #information .me{display:block;width:min(100%,400px);height:auto;margin-top:14px}
+  #information .bio p+p{margin-top:1.45em}
+  #information .meta{text-align:right}
+  #information .meta div+div{margin-top:1.45em}
+  .soft{color:var(--soft)}
+
+  footer{display:grid;grid-template-columns:1fr auto 1fr;padding:14px;align-items:end}
+  footer .r{text-align:right}
+
+  /* Placeholder boxes — delete once real images are in */
+  .ph{display:flex;align-items:flex-end;padding:8px;color:rgba(255,255,255,.7);font-size:11px}
+
+  /* Lightbox */
+  .lb{position:fixed;inset:0;background:#fff;z-index:30;display:none;align-items:center;justify-content:center;cursor:zoom-out}
+  .lb.open{display:flex}
+  .lb-media{max-width:80vw;max-height:84vh}
+  .lb-media img{max-width:80vw;max-height:84vh;display:block}
+  .lb-cap{position:fixed;bottom:22px;left:0;right:0;display:flex;justify-content:space-between;padding:0 14px}
+
+  .fade{opacity:0;transition:opacity 1.1s ease}
+  .fade.in{opacity:1}
+
+  .sig-img{width:min(calc(var(--w) * .8),220px);height:auto;max-width:none;object-fit:contain;transform:rotate(-2deg);margin-top:-6px}
+  .menu-btn,#mnav{display:none}
+  @media (max-width:760px){
+    /* header: name left, ( = ) menu in the middle, like the inspo */
+    header{grid-template-columns:1fr auto 1fr;align-items:start}
+    .nav-mid,.roles{display:none}
+    .menu-btn{display:block;position:absolute;left:50%;top:12px;transform:translateX(-50%);background:none;border:0;color:inherit;font:inherit;letter-spacing:.1em;padding:0 6px;cursor:pointer}
+    #mnav{position:fixed;inset:0;z-index:20;background:#fff;flex-direction:column;align-items:center;justify-content:center;gap:22px;font-size:15px}
+    #mnav.open{display:flex}
+    #mnav .close{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:none;border:0;font:inherit;font-size:12px;letter-spacing:.1em;cursor:pointer}
+    #mnav .soft{font-size:12px;text-align:center;line-height:1.6}
+
+    /* series: centered, title on top, photos stacked and inset, caption below */
+    .slide{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:90px 0 70px;min-height:100svh;column-gap:0}
+    .side.left,.side.right{padding:0;text-align:center}
+    .side.left a{display:flex;flex-direction:column-reverse;align-items:center;gap:4px}
+    .sig{font-size:40px;transform:rotate(-3deg);transform-origin:center;margin-top:0}
+    .sig-img{width:min(var(--w),80vw);height:auto;margin:0 0 -10px}
+    .pair{flex-direction:column;gap:12px;width:84vw}
+    .pair .img,.pair .img.real{width:100%}
+    .pair .img.real img{width:100%;height:auto;max-width:none;max-height:none}
+    .pair .img.real{display:flex;justify-content:center}
+    .pair .img.real img[height]{width:auto;max-width:100%;max-height:62svh}
+    .side.right{max-width:70vw}
+    .count{position:static;transform:none;color:var(--soft)}
+    .pop{display:none!important}
+
+    /* index: tidy two-column grid, number above, title below */
+    #photography{padding:16vh 14px 12vh}
+    .sec-label{flex-direction:column;align-items:center;gap:6px;margin-bottom:8vh;text-align:center}
+    .grid{grid-template-columns:1fr 1fr;gap:44px 16px;align-items:start}
+    .ph-item:nth-child(n){grid-column:auto;margin-bottom:0}
+    .ph-item.tall .img{width:100%}
+    .ph-item{display:flex;flex-direction:column}
+    .ph-item p{display:contents}
+    .ph-item p span:last-child{order:-1;margin-bottom:6px;color:var(--ink)}
+    .ph-item p span:last-child::after{content:"."}
+    .ph-item p span:first-child{margin-top:8px;text-align:center;color:var(--ink)}
+
+    #information{grid-template-columns:1fr;padding-top:16vh}
+    #information .bio{grid-column:auto}
+    #information .meta{text-align:left}
+    footer{grid-template-columns:1fr;gap:8px;text-align:center}
+    footer .r{text-align:center}
+  }
+
+  @media (prefers-reduced-motion:reduce){.fade{opacity:1;transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#">Abby Arrata</a>
+  <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('mnav').classList.add('open')">( = )</button>
+  <nav class="nav-mid"><a href="#work">Series,</a> <a href="#photography">Index,</a> <a href="#information">Information</a></nav>
+  <div class="roles"><div>Photographer</div><div>Chapel Hill / NYC</div></div>
+</header>
+<nav id="mnav" onclick="if(event.target.tagName==='A'||event.target.classList.contains('close'))this.classList.remove('open')">
+  <button class="close">( × )</button>
+  <a href="#work">Series</a><a href="#photography">Index</a><a href="#information">Information</a>
+  <div class="soft">Photographer<br>Chapel Hill / NYC</div>
+</nav>
+
+<main>
+  <div id="work"></div>
+  <section id="photography">
+    <div class="sec-label"><span>Index</span><span class="soft">Single frames, 2023 — 2026</span><span id="ph-count"></span></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="information">
+    <div class="me-col"><div class="soft">Information</div>
+      <img class="me" src="images/abby.jpg" width="1565" height="1037" alt="Abby Arrata at the Louvre"></div>
+    <div class="bio">
+      <p>Hi! I'm Abby Arrata, a film photographer with a plethora of travel and landscape photography, currently expanding my editorial work.</p>
+      <p>I am drawn to details and proportions in my photo compositions. Most of my portfolio is shot during solo trips or while living abroad.</p>
+      <p>As someone who spams my phone's camera roll with repeats, film forces me to be intentional with each shot. I love experimenting with different film stocks, and getting rewarding scans back is one of the most gratifying feelings in the world.</p>
+    </div>
+    <div class="meta">
+      <div><span class="soft">Contact</span><br><a href="mailto:abbyarrata@gmail.com">abbyarrata@gmail.com</a></div>
+      <div><span class="soft">Elsewhere</span><br><a href="https://www.instagram.com/abbyarrata" target="_blank" rel="noopener">@abbyarrata</a></div>
+      <div><span class="soft">Camera</span><br>Canon AE-1, 35mm film</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a href="https://www.instagram.com/abbyarrata" target="_blank" rel="noopener">Instagram</a>
+  <span>All photos © Abby Arrata</span>
+  <a class="r" href="#">Back to top</a>
+</footer>
+
+<div class="lb" id="lb"><div class="lb-media" id="lbMedia"></div><div class="lb-cap"><span id="lbTitle"></span><span id="lbNum"></span></div></div>
+
+<script>
+/* ============================================================
+   ✏️ EDIT YOUR CONTENT HERE
+   images: put your files in an "images" folder next to this file,
+   then use paths like "images/trailmap-1.jpg".
+   Leave images empty [] to show grey placeholders.
+   ============================================================ */
+/* HOVER: add  hover: ["images/a.jpg", "images/b.jpg", ...]  to a series. While someone hovers, those photos pop up one after another, each in a different spot. */
+/* SERIES: your photo series — each gets its own full screen with two images */
+const PROJECTS = [
+  { title: "English Channel", sigImg: "images/sig-english-channel.png", sigW: 290,   caption: "Seven Sisters, 2025", hover: ["images/cliffs.jpg", "images/lighthouse.jpg", "images/beach.jpg", "images/belle-tout.jpg", "images/beach-shore.jpg"], link: "#", images: ["images/sea-1.jpg", "images/sea-2.jpg"] },
+  { title: "1st Arr.", sigImg: "images/sig-1st-arr.png", sigW: 144,   caption: "Paris, 2025", big: true, hover: ["images/seine.jpg", "images/louvre-facade.jpg", "images/tuileries.jpg", "images/paris-tuileries-chairs.jpg", "images/paris-seine-boat.jpg"], link: "#", images: ["images/paris-1.jpg", "images/paris-2.jpg"] },
+  { title: "W.11", sigImg: "images/sig-w11.png", sigW: 123, caption: "London, 2025", hover: ["images/portobello.jpg", "images/london-mews.jpg"], link: "#", images: ["images/london-1.jpg", "images/london-2.jpg"] },
+  { title: "Oberland", sigImg: "images/sig-oberland.png", sigW: 197,  caption: "Lauterbrunnen, 2025", tall: true, hover: ["images/swiss-staubbach.jpg", "images/swiss-chalet.jpg", "images/swiss-gliders.jpg", "images/swiss-coffee.jpg", "images/swiss-valley.jpg", "images/swiss-road.jpg", "images/bench.jpg", "images/swiss-farmstand.jpg"], link: "#", images: ["images/swiss-cliff.jpg", "images/swiss-barns.jpg"] },
+  { title: "10th Arr.", sigImg: "images/sig-10th-arr.png", sigW: 170,  caption: "Jonas, 2026", hover: ["images/jonas-wall.jpg", "images/flower-reach.jpg", "images/jonas-sill.jpg", "images/jonas-lookup.jpg", "images/flower-hands.jpg"], link: "#", images: ["images/paris-lean.jpg", "images/paris-walk.jpg"] },
+  { title: "Acadia", sigImg: "images/sig-acadia.png", sigW: 173,   caption: "Maine, 2026", hover: ["images/maine-boats.jpg", "images/maine-rocks.jpg"], link: "#", images: ["images/maine-fog.jpg", "images/maine-cove.jpg"] },
+  { title: "Boneyard Beach", sigImg: "images/sig-boneyard-beach.png", sigW: 367, caption: "Charleston, 2025", hover: ["images/folly-climb-2.jpg", "images/folly-dunes.jpg"], link: "#", images: ["images/folly-climb.jpg", "images/folly-portrait.jpg"] },
+  { title: "New York City", sigImg: "images/sig-new-york-city.png", sigW: 292, caption: "New York, 2025", hover: ["images/nyc-jazz.jpg", "images/nyc-softball.jpg"], link: "#", images: ["images/nyc-bridge.jpg", "images/nyc-stoop.jpg"] },
+  { title: "Vincent Square", sigImg: "images/sig-vincent-square.png", sigW: 277,  caption: "London, 2025", link: "#", images: ["images/night-reach.jpg", "images/night-lean.jpg"] },
+  { title: "The Battery", sigImg: "images/sig-the-battery.png", sigW: 221,   caption: "Charleston, 2025", hover: ["images/chs-pier-portrait.jpg", "images/chs-garden.jpg", "images/chs-bikeshop.jpg", "images/chs-pier.jpg"], link: "#", images: ["images/chs-waterfront.jpg", "images/chs-cobble.jpg"] },
+  { title: "Nyhavn", sigImg: "images/sig-nyhavn.png", sigW: 152, caption: "Copenhagen, 2026", link: "#", images: ["images/nyhavn-1.jpg", "images/nyhavn-2.jpg"] },
+  { title: "Caló des Moro", sigImg: "images/sig-calo-des-moro.png", sigW: 330, caption: "Mallorca, 2026", big: true, hover: ["images/mallorca-coast.jpg", "images/mallorca-car.jpg", "images/mallorca-trail.jpg", "images/mallorca-wave.jpg", "images/mallorca-alley.jpg", "images/mallorca-rocks.jpg"], link: "#", images: ["images/mallorca-cove.jpg", "images/mallorca-water.jpg"] },
+  { title: "Malá Strana", sigImg: "images/sig-mala-strana.png", sigW: 328, caption: "Prague, 2026", hover: ["images/prague-walk.jpg"], link: "#", images: ["images/prague-castle.jpg", "images/prague-doorway.jpg"] },
+  { title: "Aker Brygge", sigImg: "images/sig-aker-brygge.png", sigW: 307, caption: "Oslo, 2026", hover: ["images/oslo-fortress.jpg"], link: "#", images: ["images/oslo-harbor.jpg", "images/oslo-statue.jpg"] },
+  { title: "Karst", sigImg: "images/sig-karst.png", sigW: 165, caption: "Dubrovnik, 2025", hover: ["images/croatia-scooters.jpg", "images/croatia-cat.jpg", "images/croatia-flex.jpg"], link: "#", images: ["images/croatia-boats.jpg", "images/croatia-courtyard.jpg"] },
+];
+/* INDEX: single photos for the loose grid */
+
+const PHOTOS = [
+  { src: "images/cliffs.jpg", title: "White Cliffs", place: "Seven Sisters, 2025" },
+  { src: "images/swiss-chalet.jpg", title: "Chalet", place: "Lauterbrunnen, 2025" },
+  { src: "images/swiss-coffee.jpg", title: "Kaffeewagen", place: "Lauterbrunnen, 2025" },
+  { src: "images/swiss-road.jpg", title: "Valley Road", place: "Lauterbrunnen, 2025" },
+  { src: "images/lighthouse.jpg", title: "Land & Sea", place: "Seven Sisters, 2025" },
+  { src: "images/beach.jpg", title: "Pebble Beach", place: "Seven Sisters, 2025" },
+  { src: "images/chess.jpg", title: "Chess", place: "Madrid, 2025" },
+  { src: "images/bench.jpg", title: "Lunch Break", place: "Lauterbrunnen, 2025" },
+  { src: "images/bell-tower.jpg", title: "Bell Tower", place: "Milan, 2025" },
+  { src: "images/belle-tout.jpg", title: "White Horizon", place: "Seven Sisters, 2025" },
+  { src: "images/beach-shore.jpg", title: "Shoreline", place: "Seven Sisters, 2025" },
+  { src: "images/flower-reach.jpg", title: "Picking", place: "Paris, 2026" },
+  { src: "images/flower-hands.jpg", title: "Wildflower", place: "Paris, 2026" },
+  { src: "images/jonas-lookup.jpg", title: "Fenêtres", place: "Jonas, 2026" },
+  { src: "images/jonas-wall.jpg", title: "Portrait", place: "Jonas, 2026" },
+  { src: "images/jonas-sill.jpg", title: "Sill", place: "Jonas, 2026" },
+  { src: "images/maine-boats.jpg", title: "Harbor", place: "Maine, 2026" },
+  { src: "images/maine-rocks.jpg", title: "On the Rocks", place: "Maine, 2026" },
+  { src: "images/folly-climb-2.jpg", title: "Climbing", place: "Charleston, 2025" },
+  { src: "images/portobello.jpg", title: "Fish & Chips", place: "London, 2025" },
+  { src: "images/folly-dunes.jpg", title: "Dune Path", place: "Charleston, 2025" },
+  { src: "images/seine.jpg", title: "The Seine", place: "Paris, 2025" },
+  { src: "images/swiss-valley.jpg", title: "Valley", place: "Lauterbrunnen, 2025" },
+  { src: "images/louvre-facade.jpg", title: "Louvre", place: "Paris, 2025" },
+  { src: "images/swiss-gliders.jpg", title: "Paragliders", place: "Lauterbrunnen, 2025" },
+  { src: "images/tuileries.jpg", title: "Tuileries", place: "Paris, 2025" },
+  { src: "images/london-park.jpg", title: "Primrose Hill", place: "London, 2025" },
+  { src: "images/london-mews.jpg", title: "Mews", place: "London, 2025" },
+  { src: "images/swiss-staubbach.jpg", title: "Staubbach", place: "Lauterbrunnen, 2025" },
+  { src: "images/chs-garden.jpg", title: "Garden", place: "Charleston, 2025" },
+  { src: "images/nyc-jazz.jpg", title: "Jammin'", place: "New York, 2025" },
+  { src: "images/chs-bikeshop.jpg", title: "Bicycle Shoppe", place: "Charleston, 2025" },
+  { src: "images/swiss-farmstand.jpg", title: "Flowers & Falls", place: "Lauterbrunnen, 2025" },
+  { src: "images/forest-road.jpg", title: "Winding Road", place: "Maine, 2026" },
+  { src: "images/nyc-softball.jpg", title: "Softball", place: "New York, 2025" },
+  { src: "images/sc-boardwalk.jpg", title: "Boardwalk", place: "South Carolina" },
+  { src: "images/chs-pier.jpg", title: "Pier", place: "Charleston, 2025" },
+  { src: "images/mallorca-coast.jpg", title: "Headland", place: "Mallorca, 2026" },
+  { src: "images/chs-pier-portrait.jpg", title: "Mwah", place: "Charleston, 2025" },
+  { src: "images/mallorca-car.jpg", title: "De Na Bùger", place: "Mallorca, 2026" },
+  { src: "images/mallorca-trail.jpg", title: "Mich & Mahi", place: "Mallorca, 2026" },
+  { src: "images/pond.jpg", title: "Freedom Park", place: "Charlotte, 2025" },
+  { src: "images/mallorca-wave.jpg", title: "Mich & Mahi II", place: "Mallorca, 2026" },
+  { src: "images/mallorca-alley.jpg", title: "Callejón", place: "Mallorca, 2026" },
+  { src: "images/mallorca-rocks.jpg", title: "Spilled (Mich & Mahi III)", place: "Mallorca, 2026" },
+  { src: "images/stockholm-swans.jpg", title: "Swan Lake", place: "Stockholm, 2026" },
+  { src: "images/paris-tuileries-chairs.jpg", title: "Contemplation", place: "Paris" },
+  { src: "images/oslo-fortress.jpg", title: "Fortress", place: "Oslo, 2026" },
+  { src: "images/museum-sketch.jpg", title: "Artists in the Making", place: "Oslo, 2026" },
+  { src: "images/prague-walk.jpg", title: "Vltava", place: "Prague, 2026" },
+  { src: "images/paris-seine-boat.jpg", title: "Still", place: "Paris" },
+  { src: "images/croatia-scooters.jpg", title: "Bougainvillea", place: "Dubrovnik, 2025" },
+  { src: "images/croatia-cat.jpg", title: "Siesta", place: "Dubrovnik, 2025" },
+  { src: "images/croatia-flex.jpg", title: "Marco of Dubrovnik", place: "Dubrovnik, 2025" },
+];
+/* ============================================================ */
+
+/* photo sizes so the page can reserve space before images load (keeps the menu links accurate) */
+const DIMS = {"images/abby.jpg":[1565,1037],"images/beach-shore.jpg":[813,1222],"images/beach.jpg":[2000,1331],"images/bell-tower.jpg":[849,1259],"images/belle-tout.jpg":[2000,1330],"images/bench.jpg":[1818,1228],"images/chess.jpg":[2000,1348],"images/chs-bikeshop.jpg":[1565,1037],"images/chs-cobble.jpg":[1565,1037],"images/chs-garden.jpg":[1565,1037],"images/chs-pier-portrait.jpg":[1565,1037],"images/chs-pier.jpg":[1565,1037],"images/chs-waterfront.jpg":[1565,1037],"images/cliffs.jpg":[1330,2000],"images/croatia-boats.jpg":[1800,1197],"images/croatia-cat.jpg":[1800,1197],"images/croatia-courtyard.jpg":[1800,1197],"images/croatia-flex.jpg":[1800,1197],"images/croatia-scooters.jpg":[1800,1197],"images/flower-hands.jpg":[2000,1326],"images/flower-reach.jpg":[2000,1326],"images/folly-climb-2.jpg":[1565,1037],"images/folly-climb.jpg":[1565,1037],"images/folly-dunes.jpg":[1565,1037],"images/folly-portrait.jpg":[1565,1037],"images/forest-road.jpg":[1818,1228],"images/jonas-lookup.jpg":[2000,1326],"images/jonas-sill.jpg":[1326,2000],"images/jonas-wall.jpg":[2000,1326],"images/lighthouse.jpg":[2000,1330],"images/london-1.jpg":[1800,1197],"images/london-2.jpg":[1800,1197],"images/london-mews.jpg":[1800,1197],"images/london-park.jpg":[1800,1197],"images/louvre-facade.jpg":[1326,2000],"images/maine-boats.jpg":[2000,1326],"images/maine-cove.jpg":[2000,1326],"images/maine-fog.jpg":[2000,1326],"images/maine-rocks.jpg":[2000,1326],"images/mallorca-alley.jpg":[866,1313],"images/mallorca-car.jpg":[858,1302],"images/mallorca-coast.jpg":[2000,1319],"images/mallorca-cove.jpg":[890,1350],"images/mallorca-rocks.jpg":[2000,1319],"images/mallorca-trail.jpg":[2000,1319],"images/mallorca-water.jpg":[2000,1319],"images/mallorca-wave.jpg":[2000,1319],"images/museum-sketch.jpg":[1908,1272],"images/night-lean.jpg":[1800,1197],"images/night-reach.jpg":[1800,1197],"images/nyc-bridge.jpg":[1818,1228],"images/nyc-jazz.jpg":[1818,1228],"images/nyc-softball.jpg":[1818,1228],"images/nyc-stoop.jpg":[1783,1205],"images/nyhavn-1.jpg":[2000,1319],"images/nyhavn-2.jpg":[2000,1319],"images/oslo-fortress.jpg":[1908,1272],"images/oslo-harbor.jpg":[1299,866],"images/oslo-statue.jpg":[1332,888],"images/paris-1.jpg":[2000,1326],"images/paris-2.jpg":[1326,2000],"images/paris-lean.jpg":[2000,1326],"images/paris-seine-boat.jpg":[1908,1272],"images/paris-tuileries-chairs.jpg":[1908,1272],"images/paris-walk.jpg":[2000,1326],"images/pond.jpg":[1037,1565],"images/portobello.jpg":[1197,1800],"images/prague-castle.jpg":[1908,1272],"images/prague-doorway.jpg":[1908,1272],"images/prague-walk.jpg":[1908,1272],"images/sc-boardwalk.jpg":[1565,1037],"images/sea-1.jpg":[2000,1330],"images/sea-2.jpg":[2000,1329],"images/seine.jpg":[2000,1326],"images/stockholm-swans.jpg":[1908,1272],"images/swiss-barns.jpg":[1326,2000],"images/swiss-chalet.jpg":[1326,2000],"images/swiss-cliff.jpg":[1326,2000],"images/swiss-coffee.jpg":[2000,1326],"images/swiss-farmstand.jpg":[1228,1818],"images/swiss-gliders.jpg":[2000,1326],"images/swiss-road.jpg":[1326,2000],"images/swiss-staubbach.jpg":[1818,1228],"images/swiss-valley.jpg":[2000,1326],"images/tuileries.jpg":[2000,1326]};
+const wh = src => DIMS[src] ? ` width="${DIMS[src][0]}" height="${DIMS[src][1]}"` : "";
+/* where each pop-up lands, as [left %, top %] of the series pair: middle, lower right, lower left, upper right, upper left */
+const POPSPOTS = [[50,40],[66,62],[34,64],[64,36],[36,38]];
+const greys = ["#d9d6d1,#a19d97","#3a3a3a,#7a7a7a","#e6e4e0,#bdb9b3","#1e1e1e,#555","#cfccc6,#8d8984","#b9b6b0,#e9e7e3"];
+const ratios = ["3/4","4/5","2/3","1/1","3/4","4/3"];
+const box = (i, label, ratio) =>
+  `<div class="ph" style="aspect-ratio:${ratio||'auto'};height:${ratio?'auto':'100%'};background:linear-gradient(160deg,${greys[i%greys.length]})">${label}</div>`;
+const pad = n => String(n).padStart(2,"0");
+
+// Projects
+const work = document.getElementById("work");
+PROJECTS.forEach((p,i)=>{
+  const imgs = [0,1].map(k => p.images[k]
+      ? `<div class="img real"><img src="${p.images[k]}" alt="${p.title}"${wh(p.images[k])} loading="lazy"></div>`
+      : `<div class="img">${box(i*2+k,"image "+(k+1))}</div>`).join("");
+  work.insertAdjacentHTML("beforeend",`
+    <section class="slide${p.tall?' tall':''}${p.big?' big':''}">
+      <div class="side left fade"><a href="${p.link}">${p.title}${p.sigImg?`<img class="sig sig-img" src="${p.sigImg}" alt="${p.title}" style="--w:${p.sigW||260}px">`:`<span class="sig">${p.title}</span>`}</a></div>
+      <a class="pair fade" href="${p.link}">${imgs}${[].concat(p.hover||[]).map((h,n)=>`<img class="pop${DIMS[h]&&DIMS[h][0]>DIMS[h][1]?" wide":""}" src="${h}" alt="" loading="lazy" style="--px:${POPSPOTS[n%POPSPOTS.length][0]}%;--py:${POPSPOTS[n%POPSPOTS.length][1]}%">`).join("")}</a>
+      <div class="side right fade">${p.caption}</div>
+      <div class="count">${pad(i+1)} — ${pad(PROJECTS.length)}</div>
+    </section>`);
+});
+
+// Hover pop-ups: rotate through each series' photos while hovering
+document.querySelectorAll(".pair").forEach(pair=>{
+  const pops=[...pair.querySelectorAll(".pop")]; if(!pops.length) return;
+  let n=0, timer=null;
+  const show=()=>{ pops.forEach(p=>p.classList.remove("on")); pops[n%pops.length].classList.add("on"); n++; };
+  const start=()=>{ if(timer) return; n=0; show(); if(pops.length>1) timer=setInterval(show,1700); };
+  const stop=()=>{ clearInterval(timer); timer=null; pops.forEach(p=>p.classList.remove("on")); };
+  pair.addEventListener("mouseenter",start); pair.addEventListener("mouseleave",stop);
+  pair.addEventListener("touchstart",()=>{ timer?stop():start(); },{passive:true});
+});
+
+// Photography
+const grid = document.getElementById("grid");
+PHOTOS.forEach((ph,i)=>{
+  const media = ph.src ? `<img src="${ph.src}" alt="${ph.title}"${wh(ph.src)} loading="lazy">` : box(i,"",ratios[i%ratios.length]);
+  grid.insertAdjacentHTML("beforeend",`
+    <figure class="ph-item fade${ph.src&&DIMS[ph.src]&&DIMS[ph.src][1]>DIMS[ph.src][0]?" tall":""}" data-i="${i}">
+      <div class="img">${media}</div>
+      <p><span>${ph.title}</span><span>${pad(i+1)}</span></p>
+    </figure>`);
+});
+document.getElementById("ph-count").textContent = `(${pad(PHOTOS.length)})`;
+
+// Lightbox
+const lb=document.getElementById("lb"), lbMedia=document.getElementById("lbMedia");
+let cur=0;
+function openLb(i){
+  cur=(i+PHOTOS.length)%PHOTOS.length; const ph=PHOTOS[cur];
+  lbMedia.innerHTML = ph.src ? `<img src="${ph.src}" alt="${ph.title}">`
+    : `<div style="width:min(50vw,520px)">${box(cur,"",ratios[cur%ratios.length])}</div>`;
+  document.getElementById("lbTitle").textContent = ph.place ? `${ph.title}, ${ph.place}` : ph.title;
+  document.getElementById("lbNum").textContent = `${pad(cur+1)} — ${pad(PHOTOS.length)}`;
+  lb.classList.add("open"); document.body.style.overflow="hidden";
+}
+function closeLb(){ lb.classList.remove("open"); document.body.style.overflow=""; }
+grid.addEventListener("click",e=>{const f=e.target.closest(".ph-item"); if(f) openLb(+f.dataset.i);});
+lb.addEventListener("click",closeLb);
+addEventListener("keydown",e=>{
+  if(!lb.classList.contains("open")) return;
+  if(e.key==="Escape") closeLb();
+  if(e.key==="ArrowRight") openLb(cur+1);
+  if(e.key==="ArrowLeft") openLb(cur-1);
+});
+
+// Fade in on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.15});
+document.querySelectorAll(".fade").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
